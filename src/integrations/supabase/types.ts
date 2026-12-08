@@ -14,10 +14,82 @@ export type Database = {
   }
   public: {
     Tables: {
+      algo_bot_configs: {
+        Row: {
+          account_id: string
+          cadence_seconds: number
+          created_at: string
+          enabled: boolean
+          id: string
+          last_outcome: string | null
+          last_reason: string | null
+          last_scan_at: string | null
+          last_scan_id: string | null
+          lot_size: number
+          max_positions: number
+          started_at: string | null
+          strategy: string
+          symbol: string
+          timeframe: string
+          trailing_stop_pips: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_id: string
+          cadence_seconds?: number
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_outcome?: string | null
+          last_reason?: string | null
+          last_scan_at?: string | null
+          last_scan_id?: string | null
+          lot_size?: number
+          max_positions?: number
+          started_at?: string | null
+          strategy: string
+          symbol: string
+          timeframe: string
+          trailing_stop_pips?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          account_id?: string
+          cadence_seconds?: number
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_outcome?: string | null
+          last_reason?: string | null
+          last_scan_at?: string | null
+          last_scan_id?: string | null
+          lot_size?: number
+          max_positions?: number
+          started_at?: string | null
+          strategy?: string
+          symbol?: string
+          timeframe?: string
+          trailing_stop_pips?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "algo_bot_configs_account_id_fkey"
+            columns: ["account_id"]
+            isOneToOne: true
+            referencedRelation: "trading_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       chart_scans: {
         Row: {
           account_id: string | null
-          analysis: Json
+          analysis: NonNullable<Json>
           created_at: string
           expires_at: string
           id: string
@@ -28,9 +100,10 @@ export type Database = {
           timeframe: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
-          analysis: Json
+          analysis: NonNullable<Json>
           created_at?: string
           expires_at?: string
           id?: string
@@ -43,7 +116,7 @@ export type Database = {
         }
         Update: {
           account_id?: string | null
-          analysis?: Json
+          analysis?: NonNullable<Json>
           created_at?: string
           expires_at?: string
           id?: string
@@ -72,6 +145,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -103,6 +177,7 @@ export type Database = {
           license_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           activated_by_user_id?: string | null
@@ -133,6 +208,74 @@ export type Database = {
         }
         Relationships: []
       }
+      practice_accounts: {
+        Row: {
+          balance: number
+          created_at: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          balance?: number
+          created_at?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          balance?: number
+          created_at?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      practice_trades: {
+        Row: {
+          created_at: string
+          direction: string
+          entry_price: number
+          exit_price: number
+          id: string
+          outcome: string
+          r_multiple: number
+          risk_amount: number
+          simulated_pnl: number
+          stop_loss: number
+          symbol: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          direction: string
+          entry_price: number
+          exit_price: number
+          id?: string
+          outcome: string
+          r_multiple: number
+          risk_amount: number
+          simulated_pnl: number
+          stop_loss: number
+          symbol: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          direction?: string
+          entry_price?: number
+          exit_price?: number
+          id?: string
+          outcome?: string
+          r_multiple?: number
+          risk_amount?: number
+          simulated_pnl?: number
+          stop_loss?: number
+          symbol?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -143,6 +286,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -167,19 +311,20 @@ export type Database = {
         Row: {
           chat_id: number | null
           created_at: string
-          raw_update: Json
+          raw_update: NonNullable<Json>
           update_id: number
         }
+        ComputedFields: never
         Insert: {
           chat_id?: number | null
           created_at?: string
-          raw_update: Json
+          raw_update: NonNullable<Json>
           update_id: number
         }
         Update: {
           chat_id?: number | null
           created_at?: string
-          raw_update?: Json
+          raw_update?: NonNullable<Json>
           update_id?: number
         }
         Relationships: []
@@ -202,9 +347,10 @@ export type Database = {
           timeframe: string | null
           trailing_stop_pips: number | null
           updated_at: string
-          wizard_data: Json
+          wizard_data: NonNullable<Json>
           wizard_state: string
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           account_type?: string | null
@@ -222,7 +368,7 @@ export type Database = {
           timeframe?: string | null
           trailing_stop_pips?: number | null
           updated_at?: string
-          wizard_data?: Json
+          wizard_data?: NonNullable<Json>
           wizard_state?: string
         }
         Update: {
@@ -242,7 +388,7 @@ export type Database = {
           timeframe?: string | null
           trailing_stop_pips?: number | null
           updated_at?: string
-          wizard_data?: Json
+          wizard_data?: NonNullable<Json>
           wizard_state?: string
         }
         Relationships: []
@@ -257,12 +403,13 @@ export type Database = {
           idempotency_key: string
           kind: string
           mode: string
-          payload: Json
-          result: Json
+          payload: NonNullable<Json>
+          result: NonNullable<Json>
           scan_id: string | null
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           claimed_at?: string | null
@@ -272,8 +419,8 @@ export type Database = {
           idempotency_key: string
           kind: string
           mode?: string
-          payload: Json
-          result?: Json
+          payload: NonNullable<Json>
+          result?: NonNullable<Json>
           scan_id?: string | null
           status?: string
           user_id: string
@@ -287,8 +434,8 @@ export type Database = {
           idempotency_key?: string
           kind?: string
           mode?: string
-          payload?: Json
-          result?: Json
+          payload?: NonNullable<Json>
+          result?: NonNullable<Json>
           scan_id?: string | null
           status?: string
           user_id?: string
@@ -326,6 +473,7 @@ export type Database = {
           win_rate: number
           winning_trades: number
         }
+        ComputedFields: never
         Insert: {
           avatar_emoji?: string
           badges?: string[]
@@ -386,10 +534,11 @@ export type Database = {
           selected_symbol: string
           selected_timeframe: string
           server: string
-          snapshot: Json
+          snapshot: NonNullable<Json>
           stopped: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_mode?: string
           account_number: string
@@ -417,7 +566,7 @@ export type Database = {
           selected_symbol?: string
           selected_timeframe?: string
           server: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           stopped?: boolean
           user_id: string
         }
@@ -448,7 +597,7 @@ export type Database = {
           selected_symbol?: string
           selected_timeframe?: string
           server?: string
-          snapshot?: Json
+          snapshot?: NonNullable<Json>
           stopped?: boolean
           user_id?: string
         }
@@ -475,6 +624,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           activated_at: string
           created_at?: string
@@ -516,6 +666,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -545,6 +696,21 @@ export type Database = {
           license_key: string
         }[]
       }
+      claim_due_algo_bot: {
+        Args: { aid: string }
+        Returns: {
+          account_id: string
+          cadence_seconds: number
+          config_id: string
+          lot_size: number
+          max_positions: number
+          strategy: string
+          symbol: string
+          timeframe: string
+          trailing_stop_pips: number
+          user_id: string
+        }[]
+      }
       claim_terminal_request: {
         Args: { aid: string }
         Returns: {
@@ -556,8 +722,8 @@ export type Database = {
           idempotency_key: string
           kind: string
           mode: string
-          payload: Json
-          result: Json
+          payload: NonNullable<Json>
+          result: NonNullable<Json>
           scan_id: string | null
           status: string
           user_id: string
